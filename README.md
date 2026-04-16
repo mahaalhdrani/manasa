@@ -1,58 +1,397 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Crafts Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+منصة Laravel + Inertia + React لإدارة منصة حرفيين (مستخدمين، أدوار وصلاحيات، ملف مهني، وترقية حساب إلى صاحب متجر).
 
-## About Laravel
+## جدول المحتويات
+- [1) نظرة عامة](#1-نظرة-عامة)
+- [2) المكدس التقني](#2-المكدس-التقني)
+- [3) متطلبات التشغيل](#3-متطلبات-التشغيل)
+- [4) إعداد المشروع محلياً](#4-إعداد-المشروع-محلياً)
+- [5) أوامر التشغيل اليومية](#5-أوامر-التشغيل-اليومية)
+- [6) متغيرات البيئة](#6-متغيرات-البيئة)
+- [7) قاعدة البيانات والـ Seeders](#7-قاعدة-البيانات-وال-seeders)
+- [8) التدفق الوظيفي الأساسي](#8-التدفق-الوظيفي-الأساسي)
+- [9) الهيكلية المعمارية للملفات](#9-الهيكلية-المعمارية-للملفات)
+- [10) خرائط المسارات (Routes)](#10-خرائط-المسارات-routes)
+- [11) الاختبارات وجودة الكود](#11-الاختبارات-وجودة-الكود)
+- [12) ملاحظات مهمة واستكشاف الأخطاء](#12-ملاحظات-مهمة-واستكشاف-الأخطاء)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 1) نظرة عامة
+المشروع مبني كنظام أحادي الصفحة (SPA) باستخدام Inertia.js:
+- الـ Backend: Laravel 13 (PHP 8.3)
+- الـ Frontend: React + TypeScript + Vite + Tailwind CSS v4
+- الصلاحيات: Spatie Permission
+- التوجيه في الواجهة: Ziggy
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+أهم الميزات الحالية:
+- تسجيل/دخول/خروج المستخدم
+- إنشاء ملف Profile تلقائياً عند التسجيل
+- إسناد دور `customer` تلقائياً عند التسجيل
+- ملف شخصي مهني قابل للتحديث
+- طلب ترقية الحساب إلى صاحب متجر مع حالات مراجعة
+- فصل مسارات الإدارة والحرفي بناءً على الدور
+- دعم اللغة العربية كلغة افتراضية (RTL) مع تبديل اللغة
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 2) المكدس التقني
+### Backend
+- PHP `^8.3`
+- Laravel Framework `^13.0`
+- Inertia Laravel `^3.0`
+- Spatie Laravel Permission `^7.3`
+- Ziggy (PHP package) `^2.6`
 
-## Learning Laravel
+### Frontend
+- React `^19`
+- TypeScript `^5.7`
+- Vite `^7`
+- Tailwind CSS `^4`
+- Inertia React `^2.1`
+- ziggy-js `^2.6`
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### أدوات التطوير
+- PHPUnit `^12`
+- Laravel Pint
+- ESLint + Prettier
+- Laravel Boost / Pail (dev)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 3) متطلبات التشغيل
+- PHP 8.3+
+- Composer 2+
+- Node.js 20+ (يفضل 22 LTS)
+- npm 10+
+- قاعدة بيانات (الافتراضي في `.env.example` هو SQLite)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+## 4) إعداد المشروع محلياً
+### الطريقة السريعة
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer run setup
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+هذا السكربت يقوم بـ:
+- `composer install`
+- إنشاء `.env` إن لم يوجد
+- `php artisan key:generate`
+- `php artisan migrate --force`
+- `npm install --ignore-scripts`
+- `npm run build`
 
-## Contributing
+### الطريقة اليدوية
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+ثم شغّل بيئة التطوير:
+```bash
+composer run dev
+```
 
-## Code of Conduct
+> `composer run dev` يشغّل 3 عمليات معاً: Laravel server + queue listener + Vite.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 5) أوامر التشغيل اليومية
+### تطوير
+```bash
+composer run dev
+```
 
-## Security Vulnerabilities
+### تشغيل سيرفر فقط
+```bash
+php artisan serve
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### تشغيل Vite فقط
+```bash
+npm run dev
+```
 
-## License
+### Build إنتاجي
+```bash
+npm run build
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Build مع SSR
+```bash
+npm run build:ssr
+```
+
+## 6) متغيرات البيئة
+أهم المتغيرات في `.env`:
+
+- `APP_NAME`
+- `APP_ENV`
+- `APP_DEBUG`
+- `APP_URL`
+
+- `APP_LOCALE=ar`
+- `APP_FALLBACK_LOCALE=ar`
+
+- `DB_CONNECTION` (افتراضياً sqlite)
+- `DB_DATABASE`
+- `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD` (عند استخدام MySQL)
+
+- `SESSION_DRIVER=database`
+- `QUEUE_CONNECTION=database`
+- `CACHE_STORE=database`
+
+- `VITE_APP_NAME`
+
+## 7) قاعدة البيانات والـ Seeders
+### الجداول الأساسية
+- `users`
+- `profiles`
+- `roles`
+- `permissions`
+- `model_has_roles`
+- `model_has_permissions`
+- `role_has_permissions`
+- `verification_requests`
+
+بالإضافة إلى جداول Laravel الافتراضية مثل `jobs`, `cache`, `sessions`.
+
+### العلاقات الأساسية
+- User hasOne Profile
+- User hasMany VerificationRequest
+- User uses HasRoles (Spatie)
+
+### الـ Seeders
+- `DatabaseSeeder`: ينشئ مستخدم Admin ومستخدم Customer افتراضيين
+- `RoleSeeder`: يزرع الأدوار المعرفة في `App\Enums\UserRole`
+
+بيانات افتراضية بعد `--seed`:
+- `admin@crafts.test` / `password`
+- `test@example.com` / `password`
+
+> مخطط البيانات التفصيلي موجود في: `database/doc/erd.md`.
+
+## 8) التدفق الوظيفي الأساسي
+### التسجيل
+1. المستخدم يسجل عبر `/register`
+2. يتم إنشاء سجل في `users`
+3. يتم إنشاء `profile` تلقائي للمستخدم
+4. يتم إسناد دور `customer`
+5. يتم التحويل مباشرة إلى `/profile`
+
+### تسجيل الدخول
+- يتم التحقق من `email + password + is_active=true`
+- عند النجاح: Regenerate session ثم redirect إلى `dashboard`
+
+### Dashboard role-based redirect
+- `admin` -> `/admin/users`
+- `craftsman` -> `/craftsman/dashboard`
+- غير ذلك -> صفحة `dashboard`
+
+### الترقية إلى صاحب متجر
+- من `/profile` يمكن إرسال طلب ترقية
+- النظام يتحقق من اكتمال البيانات المهنية المطلوبة
+- ينشئ `verification_requests` بحالة `pending`
+- إذا كان هناك طلب pending سابق، يمنع إنشاء طلب جديد
+
+## 9) الهيكلية المعمارية للملفات
+## 9.1) Backend (Laravel)
+```text
+app/
+  Enums/
+    UserRole.php
+    VerificationStatus.php
+
+  Http/
+    Controllers/
+      Admin/
+      Auth/
+      Craftsman/
+      Front/
+      Settings/
+    Middleware/
+      SetLocale.php
+      HandleInertiaRequests.php
+      EnsureUserHasRole.php
+    Requests/
+      Auth/
+      Settings/
+
+  Models/
+    User.php
+    Profile.php
+    Role.php
+    Permission.php
+    VerificationRequest.php
+
+bootstrap/
+  app.php
+
+config/
+  app.php
+  permission.php
+
+routes/
+  web.php
+  auth.php
+  admin.php
+  craftsman.php
+  settings.php
+```
+
+### مسؤوليات الطبقات
+- **Controllers**: orchestration (استقبال الطلب، استدعاء المنطق، إعادة Inertia Response)
+- **Requests**: Validation + Authorization للمدخلات
+- **Models**: العلاقات والمنطق المرتبط بالكيانات
+- **Middleware**:
+  - `SetLocale`: ضبط اللغة من الجلسة
+  - `HandleInertiaRequests`: مشاركة props عامة للواجهة
+  - aliases لصلاحيات Spatie (`role`, `permission`, `role_or_permission`)
+
+## 9.2) Frontend (Inertia + React)
+```text
+resources/
+  js/
+    app.tsx                # Client bootstrap
+    ssr.tsx                # SSR bootstrap
+
+    pages/
+      index.tsx
+      dashboard.tsx
+      auth/
+      admin/
+      craftsman/
+      front/
+      Profile/
+      settings/
+
+    layouts/
+      app-layout.tsx
+      app/
+      auth/
+      settings/
+
+    components/
+      ui/
+      ...
+
+    routes/
+      index.ts
+      profile.ts
+      password.ts
+      two-factor.ts
+      appearance.ts
+
+    hooks/
+    types/
+
+  views/
+    app.blade.php          # Blade shell with @routes, @inertiaHead, @inertia
+```
+
+### كيف يتم ربط الصفحة من Laravel إلى React
+- في Controller: `Inertia::render('Profile/index', [...props])`
+- Inertia تقوم بتحميل: `resources/js/pages/Profile/index.tsx`
+- `resources/js/app.tsx` يحل اسم الصفحة ديناميكياً عبر `import.meta.glob`
+
+## 9.3) Database layer
+```text
+database/
+  migrations/
+  seeders/
+  factories/
+  doc/erd.md
+```
+
+## 9.4) اختبارات المشروع
+```text
+tests/
+  Feature/
+    Auth/
+    Admin/
+    ProfileSettingsTest.php
+    LocaleSwitchTest.php
+  Unit/
+```
+
+## 10) خرائط المسارات (Routes)
+### `routes/web.php`
+- الصفحة الرئيسية `/`
+- تغيير اللغة `/lang/{locale}`
+- `/craftsmen`
+- `/dashboard` (بتحويل حسب الدور)
+- تحميل ملفات routes الأخرى
+
+### `routes/auth.php`
+- `GET /register`, `POST /register`
+- `GET /login`, `POST /login`
+- `POST /logout`
+
+### `routes/admin.php`
+- Prefix: `/admin`
+- Middleware: `auth` + `role:admin`
+- حالياً: `/admin/users`
+
+### `routes/craftsman.php`
+- Prefix: `/craftsman`
+- Middleware: `auth` + `role:craftsman`
+- حالياً: `/craftsman/dashboard`
+
+### `routes/settings.php`
+- المسار الأساسي للملف: `/profile`
+- تحديث الملف: `PATCH /profile`
+- طلب الترقية: `POST /profile/upgrade-account`
+- مسارات توافقية legacy: `/settings/profile*`
+- صفحات إعدادات أخرى: password, two-factor, appearance
+
+## 11) الاختبارات وجودة الكود
+### تشغيل الاختبارات
+```bash
+php artisan test --compact
+```
+
+### تشغيل اختبار محدد
+```bash
+php artisan test --compact tests/Feature/ProfileSettingsTest.php
+```
+
+### تنسيق PHP
+```bash
+vendor/bin/pint --format agent
+```
+
+### فحص Frontend
+```bash
+npm run lint
+npm run format:check
+npm run types
+```
+
+## 12) ملاحظات مهمة واستكشاف الأخطاء
+### 1) تغييرات الواجهة لا تظهر
+شغّل أحد الأوامر:
+```bash
+npm run dev
+# أو
+npm run build
+# أو
+composer run dev
+```
+
+### 2) خطأ Vite manifest
+إذا ظهر خطأ من نوع:
+`Unable to locate file in Vite manifest`
+فهذا غالباً بسبب عدم بناء الأصول. نفّذ:
+```bash
+npm run build
+```
+
+### 3) ملاحظة بخصوص TypeScript حالياً
+قد يفشل `npm run types` بسبب أخطاء موجودة في صفحات Front غير مرتبطة بالنواة (مثل صفحات craftsmen وبعض Tabs). هذا لا يمنع تشغيل أجزاء Auth/Profile الأساسية، لكنه يحتاج تنظيفاً لاحقاً.
+
+### 4) الصحة (Health Check)
+Laravel health endpoint متوفر على:
+- `/up`
+
+---
+
+## ملاحظات ختامية
+- اللغة الافتراضية للمشروع: العربية
+- اتجاه الواجهة: RTL عند `locale=ar`
+- المشروع جاهز للتوسع عبر طبقات `Services/Repositories` الموجودة حالياً كمجلدات بنيوية
+- أي إضافة Domain جديدة يفضل فصلها بنفس النمط الحالي: Routes -> Request -> Controller -> Model -> Inertia Page
