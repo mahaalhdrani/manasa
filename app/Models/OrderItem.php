@@ -31,6 +31,11 @@ class OrderItem extends Model
         return $this->belongsTo(Product::class, 'item_id');
     }
 
+    public function serviceItem(): BelongsTo
+    {
+        return $this->belongsTo(Service::class, 'item_id');
+    }
+
     protected function casts(): array
     {
         return [

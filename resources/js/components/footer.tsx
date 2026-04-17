@@ -1,21 +1,22 @@
-'use client';
+"use client";
 
 import {
-    adminUsersIndex,
-    craftsmanProductsIndex,
-    dashboard,
+    frontAbout,
+    frontCart,
     frontCraftsmenIndex,
+    frontFaq,
+    frontPrivacy,
+    frontTerms,
     home,
     login,
     register,
-} from '@/routes';
-import { edit as passwordEdit } from '@/routes/password';
-import { edit as profileEdit } from '@/routes/profile';
-import { show as twoFactorShow } from '@/routes/two-factor';
-import type { PageProps } from '@/types/app';
-import { Link, usePage } from '@inertiajs/react';
+} from "@/routes";
+import { edit as passwordEdit } from "@/routes/password";
+import { edit as profileEdit } from "@/routes/profile";
+import { show as twoFactorShow } from "@/routes/two-factor";
+import type { PageProps } from "@/types/app";
+import { Link, usePage } from "@inertiajs/react";
 import {
-
     Facebook,
     Instagram,
     Linkedin,
@@ -23,11 +24,10 @@ import {
     MapPin,
     MessageCircle,
     Phone,
-
     Twitter,
     Youtube,
-} from 'lucide-react';
-import AppLogoIcon from './app-logo-icon';
+} from "lucide-react";
+import AppLogoIcon from "./app-logo-icon";
 
 interface FooterSectionItem {
     id: string;
@@ -43,15 +43,15 @@ interface FooterSection {
 
 export function Footer() {
     const { appSettings, currentLocale } = usePage<PageProps>().props;
-    const activeLocale = currentLocale ?? 'ar';
+    const activeLocale = currentLocale ?? "ar";
 
-    const siteName = appSettings?.site_name || 'Crafts Platform';
+    const siteName = appSettings?.site_name || "Crafts Platform";
     const description =
         appSettings?.site_description ||
-        ' منصة الحرفيين هي وجهتك الشاملة للتواصل مع الحرفيين المحليين، اكتشاف خدماتهم، وقراءة تجارب العملاء. سواء كنت تبحث عن حرفي موثوق أو ترغب في مشاركة تجربتك، نحن هنا لربطك بأفضل الحرفيين في منطقتك.';
-    const phone = appSettings?.phone_primary || '+966 11 234 5678';
-    const email = appSettings?.email_primary || 'admin@crafts.test';
-    const address = appSettings?.address || 'المملكة العربية السعودية';
+        " منصة الحرفيين هي وجهتك الشاملة للتواصل مع الحرفيين المحليين، اكتشاف خدماتهم، وقراءة تجارب العملاء. سواء كنت تبحث عن حرفي موثوق أو ترغب في مشاركة تجربتك، نحن هنا لربطك بأفضل الحرفيين في منطقتك.";
+    const phone = appSettings?.phone_primary || "+966 11 234 5678";
+    const email = appSettings?.email_primary || "admin@crafts.test";
+    const address = appSettings?.address || "المملكة العربية السعودية";
     const footerText =
         appSettings?.footer_text ||
         `© ${new Date().getFullYear()} ${siteName}. جميع الحقوق محفوظة.`;
@@ -59,166 +59,166 @@ export function Footer() {
 
     const siteTagline =
         appSettings?.site_tagline ||
-        ' منصة الحرفيين - ربط العملاء بالحرفيين المحليين بكل سهولة وأمان';
+        " منصة الحرفيين - ربط العملاء بالحرفيين المحليين بكل سهولة وأمان";
 
     // 🌍 Social Media Links
     const socialLinks = [
-        { name: 'twitter', url: appSettings?.twitter, icon: Twitter },
-        { name: 'facebook', url: appSettings?.facebook, icon: Facebook },
-        { name: 'instagram', url: appSettings?.instagram, icon: Instagram },
-        { name: 'linkedin', url: appSettings?.linkedin, icon: Linkedin },
-        { name: 'youtube', url: appSettings?.youtube, icon: Youtube },
-        { name: 'whatsapp', url: appSettings?.whatsapp, icon: MessageCircle },
+        { name: "twitter", url: appSettings?.twitter, icon: Twitter },
+        { name: "facebook", url: appSettings?.facebook, icon: Facebook },
+        { name: "instagram", url: appSettings?.instagram, icon: Instagram },
+        { name: "linkedin", url: appSettings?.linkedin, icon: Linkedin },
+        { name: "youtube", url: appSettings?.youtube, icon: Youtube },
+        { name: "whatsapp", url: appSettings?.whatsapp, icon: MessageCircle },
     ];
 
     // 🌐 Footer Sections (bilingual)
     const sections: FooterSection[] =
-        activeLocale === 'en'
+        activeLocale === "en"
             ? [
                   {
-                      id: 'explore',
-                      title: ' Explore',
+                      id: "explore",
+                      title: " Explore",
                       items: [
-                          { id: 'home', name: 'Home', href: home() },
+                          { id: "home", name: "Home", href: home() },
                           {
-                              id: 'craftsmen',
-                              name: 'Craftsmen',
+                              id: "craftsmen",
+                              name: "Craftsmen",
                               href: frontCraftsmenIndex(),
                           },
-
-                          {
-                              id: 'products',
-                              name: 'Products',
-                              href: craftsmanProductsIndex(),
-                          },
-                            {
-                                id: 'about',
-                                name: 'About',
-                                href: '#', // route for about page not defined yet
-                            },
+                          { id: "about", name: "About", href: frontAbout() },
+                          { id: "faq", name: "FAQ", href: frontFaq() },
+                          { id: "cart", name: "Cart", href: frontCart() },
                       ],
                   },
                   {
-                      id: 'account',
-                      title: 'Account',
+                      id: "account",
+                      title: "Account",
                       items: [
-                          { id: 'login', name: 'Login', href: login() },
+                          { id: "login", name: "Login", href: login() },
                           {
-                              id: 'register',
-                              name: 'Register',
+                              id: "register",
+                              name: "Register",
                               href: register(),
                           },
-                          { id: 'profile', name: 'Profile', href: profileEdit() },
                           {
-                              id: 'password',
-                              name: 'Password',
+                              id: "profile",
+                              name: "Profile",
+                              href: profileEdit(),
+                          },
+                          {
+                              id: "password",
+                              name: "Password",
                               href: passwordEdit(),
                           },
                           {
-                              id: 'two-factor',
-                              name: 'Two-Factor',
+                              id: "two-factor",
+                              name: "Two-Factor",
                               href: twoFactorShow(),
                           },
                       ],
                   },
                   {
-                      id: 'management',
-                      title: 'Company',
+                      id: "management",
+                      title: "Company",
                       items: [
-
                           {
-                              id: 'contact',
-                              name: 'Contact',
-                              href: 'mailto:admin@crafts.test',
+                              id: "contact",
+                              name: "Contact",
+                              href: "mailto:admin@crafts.test",
                           },
-                          { id: 'privacy', name: 'Privacy', href: '/privacy' },
-                          { id: 'terms', name: 'Terms', href: '/terms' },
-                            { id: 'faq', name: 'FAQ', href: '/faq' },
+                          {
+                              id: "privacy",
+                              name: "Privacy",
+                              href: frontPrivacy(),
+                          },
+                          { id: "terms", name: "Terms", href: frontTerms() },
+                          { id: "faq", name: "FAQ", href: frontFaq() },
                       ],
                   },
               ]
             : [
                   {
-                      id: 'explore',
-                      title: 'استكشف',
+                      id: "explore",
+                      title: "استكشف",
                       items: [
                           {
-                              id: 'home',
-                              name: 'الرئيسية',
+                              id: "home",
+                              name: "الرئيسية",
                               href: home(),
                           },
                           {
-                              id: 'craftsmen',
-                              name: 'الحرفيون',
+                              id: "craftsmen",
+                              name: "الحرفيون",
                               href: frontCraftsmenIndex(),
                           },
-
-
                           {
-                              id: 'products',
-                              name: 'المنتجات',
-                              href: craftsmanProductsIndex(),
+                              id: "about",
+                              name: "عن حرفة",
+                              href: frontAbout(),
                           },
                           {
-                              id: 'services',
-                              name: 'الخدمات',
-                              href: '#', // route for services page not defined yet
+                              id: "faq",
+                              name: "الأسئلة الشائعة",
+                              href: frontFaq(),
                           },
-
-                            {
-                                id: 'about',
-                                name: ' عن حرفة',
-                                href: '#', // route for about page not defined yet
-                            },
-
+                          {
+                              id: "cart",
+                              name: "سلة المشتريات",
+                              href: frontCart(),
+                          },
                       ],
                   },
                   {
-                      id: 'account',
-                      title: 'الحساب',
+                      id: "account",
+                      title: "الحساب",
                       items: [
-                          { id: 'login', name: 'تسجيل الدخول', href: login() },
+                          { id: "login", name: "تسجيل الدخول", href: login() },
                           {
-                              id: 'register',
-                              name: 'إنشاء حساب',
+                              id: "register",
+                              name: "إنشاء حساب",
                               href: register(),
                           },
                           {
-                              id: 'profile',
-                              name: 'الملف الشخصي',
+                              id: "profile",
+                              name: "الملف الشخصي",
                               href: profileEdit(),
                           },
                           {
-                              id: 'password',
-                              name: 'كلمة المرور',
+                              id: "password",
+                              name: "كلمة المرور",
                               href: passwordEdit(),
                           },
                           {
-                              id: 'two-factor',
-                              name: 'التحقق الثنائي',
+                              id: "two-factor",
+                              name: "التحقق الثنائي",
                               href: twoFactorShow(),
                           },
                       ],
                   },
                   {
-                      id: 'company',
-                      title: 'الشركة',
+                      id: "company",
+                      title: "الشركة",
                       items: [
-
                           {
-                              id: 'contact',
-                              name: 'اتصل بنا',
-                              href: 'mailto:admin@crafts.test',
+                              id: "contact",
+                              name: "اتصل بنا",
+                              href: "mailto:admin@crafts.test",
                           },
                           {
-                              id: 'privacy',
-                              name: 'سياسة الخصوصية',
-                              href: '/privacy',
+                              id: "privacy",
+                              name: "سياسة الخصوصية",
+                              href: frontPrivacy(),
                           },
-                          { id: 'terms', name: 'الشروط والأحكام', href: '/terms' },
-                          { id: 'faq',
-                             name: ' الاسئلة الشائعة',
-                             href: '/faq' },
+                          {
+                              id: "terms",
+                              name: "الشروط والأحكام",
+                              href: frontTerms(),
+                          },
+                          {
+                              id: "faq",
+                              name: " الاسئلة الشائعة",
+                              href: frontFaq(),
+                          },
                       ],
                   },
               ];
@@ -242,7 +242,7 @@ export function Footer() {
                                 />
                             ) : (
                                 <div className="flex items-center gap-1 rounded-xl p-1">
-                                     <AppLogoIcon className="h-8 w-8 text-amber-500" />
+                                    <AppLogoIcon className="h-8 w-8 text-amber-500" />
                                 </div>
                             )}
                             <div className="flex flex-col">
@@ -330,20 +330,6 @@ export function Footer() {
         </footer>
     );
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // export function Footer() {
 //     return (

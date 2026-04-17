@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\User;
+use App\Support\CartManager;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 use Tighten\Ziggy\Ziggy;
@@ -45,6 +46,7 @@ class HandleInertiaRequests extends Middleware
             'currentLocale' => app()->getLocale(),
             'availableLocales' => config('app.supported_locales', ['ar', 'en']),
             'lang' => [],
+            'cartCount' => fn (): int => app(CartManager::class)->count(),
             'flash' => [
                 'success' => fn (): ?string => $request->session()->get('success'),
                 'error' => fn (): ?string => $request->session()->get('error'),

@@ -1,0 +1,44 @@
+name: Team task
+description: إنشاء مهمة تنفيذية أو تنظيمية للفريق
+title: '[Task]: '
+body:
+  - type: input
+    id: summary
+    attributes:
+      label: ملخص المهمة
+      placeholder: تجهيز تدفق اعتماد طلبات الترقية
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: النطاق
+      description: ما الذي يدخل ضمن المهمة وما الذي لا يدخل؟
+    validations:
+      required: true
+
+  - type: textarea
+    id: checklist
+    attributes:
+      label: عناصر التنفيذ
+      description: اكتب الخطوات أو العناصر المطلوب إنجازها
+      placeholder: |
+        - تحديث الواجهة
+        - إضافة التحقق الخلفي
+        - تغطية الاختبارات
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: تعريف الانتهاء
+      description: كيف نعرف أن المهمة اكتملت فعلاً؟
+      placeholder: جميع الشروط تمر في CI وتمت مراجعة التغيير
+
+  - type: textarea
+    id: blockers
+    attributes:
+      label: المعيقات أو التبعيات
+      description: أي ملاحظات قد تؤخر التنفيذ أو تعتمد على مهام أخرى؟

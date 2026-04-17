@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -8,11 +8,19 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import type { SharedData } from '@/types';
-import { Link, router, usePage } from '@inertiajs/react';
-import { LayoutDashboard, LogIn, LogOut, UserPlus, UserRound } from 'lucide-react';
-import { route } from 'ziggy-js';
+} from "@/components/ui/dropdown-menu";
+import { frontCustomerOrdersIndex } from "@/routes";
+import type { SharedData } from "@/types";
+import { Link, router, usePage } from "@inertiajs/react";
+import {
+    LayoutDashboard,
+    LogIn,
+    LogOut,
+    PackageCheck,
+    UserPlus,
+    UserRound,
+} from "lucide-react";
+import { route } from "ziggy-js";
 
 function getUserInitials(fullName: string): string {
     const words = fullName
@@ -21,7 +29,7 @@ function getUserInitials(fullName: string): string {
         .filter((word) => word.length > 0);
 
     if (words.length === 0) {
-        return 'U';
+        return "U";
     }
 
     if (words.length === 1) {
@@ -74,16 +82,29 @@ export function UserMenu() {
                         <DropdownMenuSeparator />
 
                         <DropdownMenuItem asChild>
-                            <Link href={route('dashboard')} className="font-cairo">
+                            <Link
+                                href={route("dashboard")}
+                                className="font-cairo"
+                            >
                                 <LayoutDashboard className="h-4 w-4" />
                                 لوحة التحكم
+                            </Link>
+                        </DropdownMenuItem>
+
+                        <DropdownMenuItem asChild>
+                            <Link
+                                href={frontCustomerOrdersIndex()}
+                                className="font-cairo"
+                            >
+                                <PackageCheck className="h-4 w-4" />
+                                طلباتي
                             </Link>
                         </DropdownMenuItem>
 
                         <DropdownMenuSeparator />
 
                         <DropdownMenuItem
-                            onClick={() => router.post(route('logout'))}
+                            onClick={() => router.post(route("logout"))}
                             className="font-cairo cursor-pointer text-destructive focus:text-destructive"
                         >
                             <LogOut className="h-4 w-4" />
@@ -93,14 +114,17 @@ export function UserMenu() {
                 ) : (
                     <>
                         <DropdownMenuItem asChild>
-                            <Link href={route('login')} className="font-cairo">
+                            <Link href={route("login")} className="font-cairo">
                                 <LogIn className="h-4 w-4" />
                                 تسجيل الدخول
                             </Link>
                         </DropdownMenuItem>
 
                         <DropdownMenuItem asChild>
-                            <Link href={route('register')} className="font-cairo">
+                            <Link
+                                href={route("register")}
+                                className="font-cairo"
+                            >
                                 <UserPlus className="h-4 w-4" />
                                 إنشاء حساب
                             </Link>

@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Enums\UserRole;
 use App\Enums\VerificationStatus;
+use App\Models\Order;
+use App\Models\Store;
 use App\Models\User;
 use App\Models\VerificationRequest;
 use Database\Seeders\RoleSeeder;
@@ -24,7 +26,47 @@ class ProfileSettingsTest extends TestCase
         $response->assertOk();
         $response->assertInertia(function (Assert $page): void {
             $page->component('Profile/index')
-                ->where('upgradeAccount.latest_status', null);
+                ->where('accountOverview.type', 'member')
+                ->where('buyerSummary.total_orders', 0)
+                ->where('upgradeAccount.latest_status', null)
+                ->has('upgradeAccount.checklist', 6);
+        });
+    }
+
+    public function test_profile_page_exposes_buyer_activity_summary_for_customer_accounts(): void
+    {
+        $buyer = User::factory()->create();
+        $store = Store::factory()->create([
+            'name' => 'متجر الاختبار',
+        ]);
+
+        Order::factory()
+            ->completed()
+            ->for($buyer, 'buyer')
+            ->for($store)
+            ->create([
+                'total_amount' => 180,
+            ]);
+
+        Order::factory()
+            ->pending()
+            ->for($buyer, 'buyer')
+            ->for($store)
+            ->create([
+                'total_amount' => 95,
+            ]);
+
+        $response = $this->actingAs($buyer)->get('/profile');
+
+        $response->assertOk();
+        $response->assertInertia(function (Assert $page) use ($store): void {
+            $page->component('Profile/index')
+                ->where('accountOverview.type', 'buyer')
+                ->where('buyerSummary.total_orders', 2)
+                ->where('buyerSummary.completed_orders', 1)
+                ->where('buyerSummary.pending_orders', 1)
+                ->where('buyerSummary.total_spent', 180)
+                ->where('buyerSummary.recent_orders.0.store_name', $store->name);
         });
     }
 

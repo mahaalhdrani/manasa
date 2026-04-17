@@ -18,9 +18,12 @@ class DatabaseSeeder extends Seeder
             CraftSeeder::class,
             CraftsmanAccountSeeder::class,
             StoreSeeder::class,
+            SubscriptionSeeder::class,
+            StoreSettingSeeder::class,
             ProductSeeder::class,
             ServiceSeeder::class,
             OrderSeeder::class,
+            ReviewSeeder::class,
         ]);
 
         $adminUser = User::query()->firstOrCreate([

@@ -3,6 +3,8 @@
 .env
 .env.backup
 .env.production
+.eslintcache
+.npm
 .phpactor.json
 .phpunit.result.cache
 /.fleet
@@ -16,9 +18,17 @@
 /public/build
 /public/hot
 /public/storage
+/database/*.sqlite
+/database/*.sqlite-shm
+/database/*.sqlite-wal
 /storage/*.key
 /storage/pail
 /vendor
+coverage
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 _ide_helper.php
 Homestead.json
 Homestead.yaml

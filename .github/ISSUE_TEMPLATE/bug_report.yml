@@ -1,0 +1,67 @@
+name: Bug report
+description: الإبلاغ عن مشكلة تؤثر على التطبيق أو سير العمل
+title: '[Bug]: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        قبل فتح البلاغ، تأكد من عدم وجود Issue مشابه واذكر أقل خطوات ممكنة لإعادة المشكلة.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: التحقق المبدئي
+      options:
+        - label: بحثت عن بلاغ مشابه قبل إنشاء هذا البلاغ
+          required: true
+        - label: أضفت خطوات واضحة لإعادة المشكلة
+          required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: وصف المشكلة
+      description: ما الذي يحدث الآن؟
+      placeholder: عند تنفيذ عملية الدفع تظهر صفحة فارغة...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: السلوك المتوقع
+      description: ما الذي كنت تتوقع حدوثه؟
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: خطوات إعادة المشكلة
+      description: اكتبها كسلسلة خطوات واضحة
+      placeholder: |
+        1. افتح ...
+        2. اضغط ...
+        3. لاحظ ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: الأثر
+      description: من المتأثر؟ وهل يوجد حل مؤقت؟
+      placeholder: يؤثر على جميع المستخدمين المسجلين، والحل المؤقت هو ...
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: بيئة التشغيل
+      description: المتصفح أو نظام التشغيل أو الفرع أو أي تفاصيل مفيدة
+      placeholder: Chrome 135 - Windows 11 - branch: feature/checkout
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: لقطات أو سجلات إضافية
+      description: الصق أي صور أو رسائل خطأ أو مقتطفات Log ذات صلة

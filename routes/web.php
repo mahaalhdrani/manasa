@@ -1,7 +1,10 @@
 <?php
 
 use App\Enums\UserRole;
+use App\Http\Controllers\Front\CartController;
+use App\Http\Controllers\Front\CraftsmanController;
 use App\Http\Controllers\Front\LandingController;
+use App\Http\Controllers\Front\OrderController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -23,9 +26,24 @@ Route::get('/lang/{locale}', function (Request $request, string $locale): Redire
     return back();
 })->name('lang.switch');
 
-Route::get('/craftsmen', function () {
-    return Inertia::render('front/craftsmen/index');
-})->name('craftsmen.index');
+Route::get('/craftsmen', [CraftsmanController::class, 'index'])->name('craftsmen.index');
+Route::get('/craftsmen/{store}', [CraftsmanController::class, 'show'])->name('craftsmen.show');
+Route::get('/about', fn (): Response => Inertia::render('front/pages/about'))->name('about');
+Route::get('/faq', fn (): Response => Inertia::render('front/pages/faq'))->name('faq');
+Route::get('/privacy', fn (): Response => Inertia::render('front/pages/privacy'))->name('privacy');
+Route::get('/terms', fn (): Response => Inertia::render('front/pages/terms'))->name('terms');
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::post('/cart/items', [CartController::class, 'store'])->name('cart.items.store');
+Route::patch('/cart/items/{itemKey}', [CartController::class, 'update'])->name('cart.items.update');
+Route::delete('/cart/items/{itemKey}', [CartController::class, 'destroy'])->name('cart.items.destroy');
+
+Route::middleware('auth')->group(function (): void {
+    Route::get('/checkout', [CartController::class, 'checkout'])->name('cart.checkout');
+    Route::post('/checkout', [CartController::class, 'placeOrder'])->name('cart.place-order');
+
+    Route::get('/orders', [OrderController::class, 'index'])->name('customer.orders.index');
+    Route::get('/orders/{order}', [OrderController::class, 'show'])->name('customer.orders.show');
+});
 
 Route::middleware('auth')->get('/dashboard', function (Request $request): Response|RedirectResponse {
     $authenticatedUser = $request->user();

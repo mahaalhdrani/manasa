@@ -1,0 +1,49 @@
+name: Feature request
+description: اقتراح ميزة أو تحسين جديد
+title: '[Feature]: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        استخدم هذا النموذج لاقتراح ميزة جديدة أو تحسين سلوك موجود مع توضيح القيمة المتوقعة.
+
+  - type: input
+    id: goal
+    attributes:
+      label: الهدف
+      description: ما المشكلة التي تحلها هذه الميزة؟
+      placeholder: تسهيل متابعة طلبات الحرفي من لوحة التحكم
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: الاقتراح
+      description: اشرح الحل المقترح بشكل واضح
+    validations:
+      required: true
+
+  - type: textarea
+    id: value
+    attributes:
+      label: القيمة المتوقعة
+      description: كيف ستؤثر هذه الميزة على المستخدم أو الفريق؟
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: معايير القبول
+      description: ما الذي يجب أن يتحقق حتى نعتبر المهمة منتهية؟
+      placeholder: |
+        - يستطيع الحرفي رؤية الطلبات الأخيرة
+        - يمكن التصفية حسب الحالة
+        - توجد تغطية اختبار مناسبة
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: الاعتماديات أو المخاطر
+      description: أي ارتباطات أو قرارات أو مخاطر يجب الانتباه لها؟

@@ -47,6 +47,11 @@ class Order extends Model
         return $this->hasMany(OrderStatusLog::class)->latest('created_at');
     }
 
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
     protected function casts(): array
     {
         return [

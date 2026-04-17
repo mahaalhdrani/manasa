@@ -41,6 +41,11 @@ class User extends Authenticatable
         return $this->hasMany(VerificationRequest::class);
     }
 
+    public function writtenReviews(): HasMany
+    {
+        return $this->hasMany(Review::class, 'reviewer_id');
+    }
+
     /**
      * Get the attributes that should be cast.
      *

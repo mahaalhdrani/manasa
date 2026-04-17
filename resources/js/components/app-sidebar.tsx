@@ -25,6 +25,7 @@ import {
     ShieldCheck, // الصلاحيات
     MessageCircle, // الرسائل
     Bell, // الإشعارات
+    Star, // التقييمات
     HelpCircle, // المساعدة
     LogOut, // تسجيل الخروج
 } from "lucide-react";
@@ -63,6 +64,12 @@ export function AppSidebar() {
               )
               .filter(Boolean)
         : [];
+
+    const dashboardHref = roles.includes("admin")
+        ? route("dashboard")
+        : roles.includes("craftsman")
+          ? route("craftsman.dashboard")
+          : route("dashboard");
 
     const hasAccess = (accessString?: string) => {
         if (!accessString) {
@@ -108,7 +115,7 @@ export function AppSidebar() {
     const mainNavItems = [
         {
             title: "لوحة التحكم",
-            href: route("dashboard"),
+            href: dashboardHref,
             icon: LayoutGrid,
             access: "admin,craftsman",
         },
@@ -158,6 +165,24 @@ export function AppSidebar() {
             title: "طلباتي",
             href: route("craftsman.orders.index"),
             icon: ShoppingCart,
+            access: "craftsman",
+        },
+        {
+            title: "التقييمات",
+            href: route("craftsman.reviews.index"),
+            icon: Star,
+            access: "craftsman",
+        },
+        {
+            title: "اشتراكي",
+            href: route("craftsman.subscription.index"),
+            icon: CreditCard,
+            access: "craftsman",
+        },
+        {
+            title: "إعدادات المتجر",
+            href: route("craftsman.settings.store"),
+            icon: Settings,
             access: "craftsman",
         },
         {
@@ -216,7 +241,9 @@ export function AppSidebar() {
     const footerNavItems = [
         {
             title: "الإعدادات",
-            href: "/profile",
+            href: roles.includes("craftsman")
+                ? route("craftsman.settings.profile")
+                : "/profile",
             icon: Settings,
             access: "",
         },
@@ -237,7 +264,7 @@ export function AppSidebar() {
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
-                            <Link href={route("dashboard")} prefetch>
+                            <Link href={dashboardHref} prefetch>
                                 {/* parent <Link> already surrounds logo so avoid nested anchors */}
                                 <AppLogo skipLink />
                             </Link>

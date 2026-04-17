@@ -102,6 +102,7 @@ class OrderController extends Controller
                 'store:id,name,is_verified',
                 'items:id,order_id,item_type,item_id,quantity,price',
                 'items.productItem:id,store_id,title',
+                'items.serviceItem:id,store_id,title',
                 'items.productItem.primaryAttachment:id,file_path,attachable_type,attachable_id,is_primary',
                 'statusLogs:id,order_id,status,notes,created_at',
             ]);
@@ -236,13 +237,14 @@ class OrderController extends Controller
             ? $item->item_type
             : OrderItemType::from((string) $item->item_type);
         $product = $itemType === OrderItemType::Product ? $item->productItem : null;
+        $service = $itemType === OrderItemType::Service ? $item->serviceItem : null;
 
         return [
             'id' => $item->id,
             'item_type' => $itemType->value,
             'item_type_label' => $itemType->label(),
             'item_id' => $item->item_id,
-            'title' => $product?->title ?? 'عنصر غير متوفر',
+            'title' => $product?->title ?? $service?->title ?? 'عنصر غير متوفر',
             'quantity' => $item->quantity,
             'price' => (float) $item->price,
             'line_total' => (float) $item->price * $item->quantity,

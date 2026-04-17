@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers\Settings;
 
+use App\Enums\OrderStatus;
 use App\Enums\UserRole;
 use App\Enums\VerificationStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\UpdateProfileRequest;
+use App\Models\Order;
+use App\Models\User;
 use App\Models\VerificationRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,10 +23,31 @@ class ProfileController extends Controller
 
         abort_unless($user !== null, 403);
 
-        $user->loadMissing('profile');
+        $user->loadMissing('profile', 'store');
         $latestUpgradeRequest = $user->verificationRequests()
             ->latest('id')
             ->first();
+        $buyerOrdersQuery = $user->orders()->with('store:id,name,is_verified');
+        $buyerOrders = (clone $buyerOrdersQuery)
+            ->latest('id')
+            ->limit(4)
+            ->get();
+        $totalOrders = (clone $buyerOrdersQuery)->count();
+        $completedOrders = (clone $buyerOrdersQuery)
+            ->where('status', OrderStatus::Completed->value)
+            ->count();
+        $pendingOrders = (clone $buyerOrdersQuery)
+            ->where('status', OrderStatus::Pending->value)
+            ->count();
+        $totalSpent = (float) (clone $buyerOrdersQuery)
+            ->where('status', OrderStatus::Completed->value)
+            ->sum('total_amount');
+        $upgradeChecklist = $this->upgradeChecklist($user);
+        $upgradeCompletion = $this->upgradeCompletionPercentage($upgradeChecklist);
+        $isCraftsman = $user->hasRole(UserRole::Craftsman);
+        $accountType = $isCraftsman
+            ? 'craftsman'
+            : ($totalOrders > 0 ? 'buyer' : 'member');
 
         return Inertia::render('Profile/index', [
             'profile' => [
@@ -41,11 +65,51 @@ class ProfileController extends Controller
                 'latitude' => $user->profile?->latitude,
                 'longitude' => $user->profile?->longitude,
             ],
+            'accountOverview' => [
+                'type' => $accountType,
+                'type_label' => match ($accountType) {
+                    'craftsman' => 'صاحب حرفة',
+                    'buyer' => 'عميل مشتري',
+                    default => 'مستخدم عام',
+                },
+                'roles' => $user->getRoleNames()->values()->all(),
+                'joined_at' => $user->created_at?->toISOString(),
+                'store_name' => $user->store?->name,
+            ],
+            'buyerSummary' => [
+                'total_orders' => $totalOrders,
+                'completed_orders' => $completedOrders,
+                'pending_orders' => $pendingOrders,
+                'total_spent' => $totalSpent,
+                'recent_orders' => $buyerOrders
+                    ->map(function (Order $order): array {
+                        $status = $order->status instanceof OrderStatus
+                            ? $order->status
+                            : OrderStatus::from((string) $order->status);
+
+                        return [
+                            'id' => $order->id,
+                            'store_name' => $order->store?->name ?? 'متجر غير معروف',
+                            'store_verified' => (bool) ($order->store?->is_verified ?? false),
+                            'status' => $status->value,
+                            'status_label' => $status->label(),
+                            'total_amount' => (float) $order->total_amount,
+                            'created_at' => $order->created_at?->toISOString(),
+                        ];
+                    })
+                    ->values()
+                    ->all(),
+            ],
             'upgradeAccount' => [
-                'is_craftsman' => $user->hasRole(UserRole::Craftsman),
+                'is_craftsman' => $isCraftsman,
                 'latest_status' => $latestUpgradeRequest?->status?->value,
+                'latest_status_label' => $this->verificationStatusLabel($latestUpgradeRequest?->status),
                 'admin_notes' => $latestUpgradeRequest?->admin_notes,
                 'requested_at' => $latestUpgradeRequest?->created_at?->toDateTimeString(),
+                'completion_percent' => $upgradeCompletion,
+                'checklist' => $upgradeChecklist,
+                'can_request_upgrade' => ! $isCraftsman
+                    && $latestUpgradeRequest?->status !== VerificationStatus::Pending,
             ],
         ]);
     }
@@ -89,31 +153,11 @@ class ProfileController extends Controller
             return back()->with('success', 'حسابك موثّق بالفعل كصاحب متجر.');
         }
 
-        $missingFields = [];
-
-        if (blank($user->phone)) {
-            $missingFields[] = 'رقم الهاتف';
-        }
-
-        if (blank($user->profile?->headline)) {
-            $missingFields[] = 'المسمى المهني';
-        }
-
-        if (blank($user->profile?->specialty)) {
-            $missingFields[] = 'التخصص الأساسي';
-        }
-
-        if ($user->profile?->experience_years === null) {
-            $missingFields[] = 'سنوات الخبرة';
-        }
-
-        if (blank($user->profile?->bio)) {
-            $missingFields[] = 'النبذة التعريفية';
-        }
-
-        if (blank($user->profile?->address)) {
-            $missingFields[] = 'العنوان';
-        }
+        $missingFields = collect($this->upgradeChecklist($user))
+            ->filter(fn (array $item): bool => $item['completed'] === false)
+            ->pluck('label')
+            ->values()
+            ->all();
 
         if ($missingFields !== []) {
             return back()->with('error', 'أكمل البيانات التالية قبل طلب الترقية: '.implode('، ', $missingFields));
@@ -133,5 +177,70 @@ class ProfileController extends Controller
         ]);
 
         return back()->with('success', 'تم إرسال طلب ترقية الحساب بنجاح.');
+    }
+
+    /**
+     * @return list<array{key: string, label: string, completed: bool}>
+     */
+    private function upgradeChecklist(User $user): array
+    {
+        return [
+            [
+                'key' => 'phone',
+                'label' => 'رقم الهاتف',
+                'completed' => filled($user->phone),
+            ],
+            [
+                'key' => 'headline',
+                'label' => 'المسمى المهني',
+                'completed' => filled($user->profile?->headline),
+            ],
+            [
+                'key' => 'specialty',
+                'label' => 'التخصص الأساسي',
+                'completed' => filled($user->profile?->specialty),
+            ],
+            [
+                'key' => 'experience_years',
+                'label' => 'سنوات الخبرة',
+                'completed' => $user->profile?->experience_years !== null,
+            ],
+            [
+                'key' => 'bio',
+                'label' => 'النبذة التعريفية',
+                'completed' => filled($user->profile?->bio),
+            ],
+            [
+                'key' => 'address',
+                'label' => 'العنوان',
+                'completed' => filled($user->profile?->address),
+            ],
+        ];
+    }
+
+    /**
+     * @param  list<array{key: string, label: string, completed: bool}>  $checklist
+     */
+    private function upgradeCompletionPercentage(array $checklist): int
+    {
+        if ($checklist === []) {
+            return 0;
+        }
+
+        $completedCount = collect($checklist)
+            ->filter(fn (array $item): bool => $item['completed'] === true)
+            ->count();
+
+        return (int) round(($completedCount / count($checklist)) * 100);
+    }
+
+    private function verificationStatusLabel(?VerificationStatus $status): ?string
+    {
+        return match ($status) {
+            VerificationStatus::Pending => 'قيد المراجعة',
+            VerificationStatus::Approved => 'تمت الموافقة',
+            VerificationStatus::Rejected => 'مرفوض',
+            null => null,
+        };
     }
 }

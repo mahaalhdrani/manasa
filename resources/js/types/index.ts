@@ -1,4 +1,4 @@
-import type { LucideIcon } from 'lucide-react';
+import type { LucideIcon } from "lucide-react";
 
 export interface BreadcrumbItem {
     title: string;
@@ -43,6 +43,7 @@ export interface SharedData {
     locale?: string;
     currentLocale?: string;
     availableLocales?: string[];
+    cartCount?: number;
     lang?: Record<string, unknown>;
     [key: string]: unknown;
 }
