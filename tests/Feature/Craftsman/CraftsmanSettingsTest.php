@@ -3,6 +3,9 @@
 namespace Tests\Feature\Craftsman;
 
 use App\Enums\UserRole;
+use App\Models\City;
+use App\Models\Country;
+use App\Models\Governorate;
 use App\Models\Store;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
@@ -34,6 +37,10 @@ class CraftsmanSettingsTest extends TestCase
     {
         $this->seed(RoleSeeder::class);
 
+        $country = Country::factory()->create(['name' => 'المملكة العربية السعودية']);
+        $governorate = Governorate::factory()->for($country)->create(['name' => 'منطقة الرياض']);
+        $city = City::factory()->for($governorate)->create(['name' => 'الرياض']);
+
         [$craftsmanUser] = $this->createCraftsmanUser('settings-update-profile@example.com');
 
         $response = $this->actingAs($craftsmanUser)->patch('/craftsman/settings/profile', [
@@ -44,6 +51,9 @@ class CraftsmanSettingsTest extends TestCase
             'experience_years' => 14,
             'bio' => 'نبذة احترافية محدثة.',
             'address' => 'الرياض - حي الصحافة',
+            'country_id' => $country->id,
+            'governorate_id' => $governorate->id,
+            'city_id' => $city->id,
             'portfolio_url' => 'https://example.com/craftsman',
             'whatsapp' => '966500000111',
             'business_name' => 'دار الحرفة',
@@ -61,6 +71,9 @@ class CraftsmanSettingsTest extends TestCase
         $this->assertDatabaseHas('profiles', [
             'user_id' => $craftsmanUser->id,
             'specialty' => 'نقش يدوي',
+            'country_id' => $country->id,
+            'governorate_id' => $governorate->id,
+            'city_id' => $city->id,
             'business_name' => 'دار الحرفة',
         ]);
     }

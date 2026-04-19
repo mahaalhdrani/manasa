@@ -4,6 +4,9 @@ namespace Tests\Feature\Front;
 
 use App\Enums\OrderItemType;
 use App\Enums\OrderStatus;
+use App\Models\City;
+use App\Models\Country;
+use App\Models\Governorate;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Service;
@@ -93,12 +96,19 @@ class FrontCheckoutFlowTest extends TestCase
 
     public function test_authenticated_customer_can_checkout_and_view_created_orders(): void
     {
+        $country = Country::factory()->create(['name' => 'اليمن']);
+        $governorate = Governorate::factory()->for($country)->create(['name' => 'أمانة العاصمة']);
+        $city = City::factory()->for($governorate)->create(['name' => 'صنعاء']);
+
         $buyer = User::factory()->create([
             'name' => 'Front Buyer',
             'email' => 'buyer-front@example.com',
         ]);
         $buyer->profile()->update([
             'address' => 'حي الصافية - صنعاء',
+            'country_id' => $country->id,
+            'governorate_id' => $governorate->id,
+            'city_id' => $city->id,
         ]);
 
         [, $firstStore] = $this->createPublicStore('front-first@example.com');
@@ -140,14 +150,18 @@ class FrontCheckoutFlowTest extends TestCase
         $checkoutResponse = $this->actingAs($buyer)->get('/checkout');
 
         $checkoutResponse->assertOk();
-        $checkoutResponse->assertInertia(function (Assert $page): void {
+        $checkoutResponse->assertInertia(function (Assert $page) use ($city): void {
             $page->component('front/cart/checkout')
                 ->where('cart.items_count', 2)
-                ->where('cart.stores.0.items_count', 1);
+                ->where('cart.stores.0.items_count', 1)
+                ->where('checkout_defaults.city_id', $city->id);
         });
 
         $placeOrderResponse = $this->actingAs($buyer)
             ->post('/checkout', [
+                'country_id' => $country->id,
+                'governorate_id' => $governorate->id,
+                'city_id' => $city->id,
                 'location' => 'صنعاء - شارع الزبيري',
                 'payment_method' => 'cash_on_delivery',
                 'scheduled_date' => now()->addDay()->toDateString(),
@@ -167,6 +181,7 @@ class FrontCheckoutFlowTest extends TestCase
             'subtotal' => 300.00,
             'total_amount' => 300.00,
             'status' => OrderStatus::Pending->value,
+            'city_id' => $city->id,
         ]);
         $this->assertDatabaseHas('orders', [
             'buyer_id' => $buyer->id,
@@ -174,6 +189,7 @@ class FrontCheckoutFlowTest extends TestCase
             'subtotal' => 90.00,
             'total_amount' => 90.00,
             'status' => OrderStatus::Pending->value,
+            'city_id' => $city->id,
         ]);
         $this->assertDatabaseHas('order_items', [
             'order_id' => $buyerOrders[0]->id,

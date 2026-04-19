@@ -9,6 +9,7 @@ import {
     frontCartStoreItem,
     frontCraftsmanShow,
     frontCraftsmenIndex,
+    frontProductsShow,
 } from "@/routes";
 import type {
     FrontCraftsmanCard,
@@ -510,9 +511,16 @@ function FrontCraftsmenShowPage() {
                                         </div>
                                         <div className="p-4">
                                             <div className="flex items-start justify-between gap-3">
-                                                <h3 className="line-clamp-1 font-semibold text-gray-800">
-                                                    {product.title}
-                                                </h3>
+                                                <Link
+                                                    href={frontProductsShow(
+                                                        product.id,
+                                                    )}
+                                                    className="min-w-0"
+                                                >
+                                                    <h3 className="line-clamp-1 font-semibold text-gray-800 transition hover:text-amber-700">
+                                                        {product.title}
+                                                    </h3>
+                                                </Link>
                                                 <Badge variant="secondary">
                                                     {product.craft_name}
                                                 </Badge>
@@ -549,26 +557,38 @@ function FrontCraftsmenShowPage() {
                                                     يوم
                                                 </span>
                                             </div>
-                                            <Button
-                                                type="button"
-                                                className="mt-4 w-full"
-                                                onClick={() =>
-                                                    router.post(
-                                                        frontCartStoreItem(),
-                                                        {
-                                                            item_type:
-                                                                "product",
-                                                            item_id: product.id,
-                                                            quantity: 1,
-                                                        },
-                                                        {
-                                                            preserveScroll: true,
-                                                        },
-                                                    )
-                                                }
-                                            >
-                                                أضف إلى السلة
-                                            </Button>
+                                            <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                                                <Button variant="outline" asChild>
+                                                    <Link
+                                                        href={frontProductsShow(
+                                                            product.id,
+                                                        )}
+                                                    >
+                                                        عرض المنتج
+                                                    </Link>
+                                                </Button>
+                                                <Button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        router.post(
+                                                            frontCartStoreItem(),
+                                                            {
+                                                                item_type:
+                                                                    "product",
+                                                                item_id:
+                                                                    product.id,
+                                                                quantity: 1,
+                                                            },
+                                                            {
+                                                                preserveScroll:
+                                                                    true,
+                                                            },
+                                                        )
+                                                    }
+                                                >
+                                                    أضف إلى السلة
+                                                </Button>
+                                            </div>
                                         </div>
                                     </Card>
                                 ))}

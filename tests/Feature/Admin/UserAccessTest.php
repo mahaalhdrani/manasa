@@ -33,7 +33,7 @@ class UserAccessTest extends TestCase
                 ->where('users.total', 2);
         });
         $response->assertSee('listed@example.com');
-        $response->assertSee($listedUser->profile?->name ?? '');
+        $response->assertSeeText($listedUser->name);
     }
 
     public function test_non_admin_user_is_forbidden_from_user_management_page(): void

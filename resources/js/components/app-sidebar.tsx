@@ -12,22 +12,18 @@ import {
 } from "@/components/ui/sidebar";
 
 import {
+    BarChart3,
+    BriefcaseBusiness,
     LayoutGrid, // لوحة التحكم
+    ShieldCheck,
     Users, // المستخدمين
-    Briefcase, // الحرفيون
     Package, // المنتجات
     Wrench, // الخدمات
     ShoppingCart, // الطلبات
     CreditCard, // الاشتراكات
     FileCheck, // طلبات التوثيق
-    BarChart3, // التقارير
     Settings, // الإعدادات العامة
-    ShieldCheck, // الصلاحيات
-    MessageCircle, // الرسائل
-    Bell, // الإشعارات
     Star, // التقييمات
-    HelpCircle, // المساعدة
-    LogOut, // تسجيل الخروج
 } from "lucide-react";
 import { useLang } from "@/hooks/useLang";
 import type { SharedData } from "@/types";
@@ -66,7 +62,7 @@ export function AppSidebar() {
         : [];
 
     const dashboardHref = roles.includes("admin")
-        ? route("dashboard")
+        ? route("admin.dashboard")
         : roles.includes("craftsman")
           ? route("craftsman.dashboard")
           : route("dashboard");
@@ -121,20 +117,38 @@ export function AppSidebar() {
         },
         {
             title: "المستخدمون",
-            href: "#", // يمكن تحديث الرابط لاحقاً
+            href: route("admin.users.index"),
             icon: Users,
             access: "admin",
         },
         {
             title: "الحرفيون",
-            href: "#", // يمكن تحديث الرابط لاحقاً
-            icon: Briefcase,
+            href: route("admin.craftsmen.index"),
+            icon: BriefcaseBusiness,
             access: "admin",
         },
         {
-            title: "المنتجات",
-            href: "#", // يمكن تحديث الرابط لاحقاً
+            title: "الحرف",
+            href: route("admin.crafts.index"),
             icon: Package,
+            access: "admin",
+        },
+        {
+            title: "منتجات المنصة",
+            href: route("admin.products.index"),
+            icon: Package,
+            access: "admin",
+        },
+        {
+            title: "خدمات المنصة",
+            href: route("admin.services.index"),
+            icon: Wrench,
+            access: "admin",
+        },
+        {
+            title: "طلبات المنصة",
+            href: route("admin.orders.index"),
+            icon: ShoppingCart,
             access: "admin",
         },
         {
@@ -144,22 +158,10 @@ export function AppSidebar() {
             access: "craftsman",
         },
         {
-            title: "الخدمات",
-            href: "#", // يمكن تحديث الرابط لاحقاً
-            icon: Wrench,
-            access: "admin",
-        },
-        {
             title: "خدماتي",
             href: route("craftsman.services.index"),
             icon: Wrench,
             access: "craftsman",
-        },
-        {
-            title: "الطلبات",
-            href: "#", // يمكن تحديث الرابط لاحقاً
-            icon: ShoppingCart,
-            access: "admin",
         },
         {
             title: "طلباتي",
@@ -187,50 +189,32 @@ export function AppSidebar() {
         },
         {
             title: "الاشتراكات",
-            href: "#", // يمكن تحديث الرابط لاحقاً
+            href: route("admin.subscriptions.index"),
             icon: CreditCard,
             access: "admin",
         },
         {
             title: "طلبات التوثيق",
-            href: "#", // يمكن تحديث الرابط لاحقاً
+            href: route("admin.verifications.index"),
             icon: FileCheck,
             access: "admin",
         },
         {
             title: "التقارير",
-            href: "#", // يمكن تحديث الرابط لاحقاً
+            href: route("admin.reports.sales"),
             icon: BarChart3,
             access: "admin",
         },
         {
-            title: "الرسائل",
-            href: "#", // يمكن تحديث الرابط لاحقاً
-            icon: MessageCircle,
+            title: "إعدادات المنصة",
+            href: route("admin.settings.general"),
+            icon: Settings,
             access: "admin",
         },
         {
-            title: "الإشعارات",
-            href: "#", // يمكن تحديث الرابط لاحقاً
-            icon: Bell,
-            access: "admin",
-        },
-        {
-            title: "الصلاحيات والأدوار",
-            href: "#", // يمكن تحديث الرابط لاحقاً
+            title: "الأدوار والصلاحيات",
+            href: route("admin.roles-permissions.index"),
             icon: ShieldCheck,
-            access: "admin",
-        },
-        {
-            title: "المساعدة والدعم",
-            href: "#", // يمكن تحديث الرابط لاحقاً
-            icon: HelpCircle,
-            access: "admin",
-        },
-        {
-            title: "تسجيل الخروج",
-            href: "#", // يمكن تحديث الرابط لاحقاً
-            icon: LogOut,
             access: "admin",
         },
     ];

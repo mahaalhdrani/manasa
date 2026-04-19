@@ -44,6 +44,9 @@ export interface FrontCartPageProps extends SharedData {
 export interface CheckoutPageProps extends SharedData {
     cart: CartSummary;
     checkout_defaults: {
+        country_id?: number | null;
+        governorate_id?: number | null;
+        city_id?: number | null;
         location: string;
         payment_method: "cash_on_delivery" | "bank_transfer";
         scheduled_date?: string | null;

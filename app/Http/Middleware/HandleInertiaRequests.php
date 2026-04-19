@@ -2,9 +2,11 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\SiteSetting;
 use App\Models\User;
 use App\Support\CartManager;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Inertia\Middleware;
 use Tighten\Ziggy\Ziggy;
 
@@ -38,6 +40,10 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $appSettings = Schema::hasTable('site_settings')
+            ? SiteSetting::values()
+            : SiteSetting::defaults();
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
@@ -51,6 +57,7 @@ class HandleInertiaRequests extends Middleware
                 'success' => fn (): ?string => $request->session()->get('success'),
                 'error' => fn (): ?string => $request->session()->get('error'),
             ],
+            'appSettings' => $appSettings,
             'auth' => [
                 'user' => fn (): ?array => $request->user() instanceof User
                     ? [

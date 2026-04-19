@@ -45,7 +45,7 @@ class Store extends Model
     {
         return $this->hasOne(Subscription::class)
             ->where('is_active', true)
-            ->latestOfMany();
+            ->orderByDesc('id');
     }
 
     public function settings(): HasMany

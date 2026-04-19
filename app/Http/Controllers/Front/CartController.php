@@ -107,6 +107,9 @@ class CartController extends Controller
         return Inertia::render('front/cart/checkout', [
             'cart' => $cart,
             'checkout_defaults' => [
+                'country_id' => $user->profile?->country_id,
+                'governorate_id' => $user->profile?->governorate_id,
+                'city_id' => $user->profile?->city_id,
                 'location' => $user->profile?->address ?? '',
                 'payment_method' => 'cash_on_delivery',
                 'scheduled_date' => null,
@@ -149,7 +152,7 @@ class CartController extends Controller
                     'shipping_cost' => 0,
                     'total_amount' => $storeGroup['subtotal'],
                     'status' => OrderStatus::Pending->value,
-                    'city_id' => null,
+                    'city_id' => $validated['city_id'] ?? null,
                     'location' => $validated['location'],
                     'scheduled_date' => $validated['scheduled_date'] ?: null,
                     'payment_method' => $validated['payment_method'],

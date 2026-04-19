@@ -4,6 +4,9 @@ namespace Tests\Feature;
 
 use App\Enums\UserRole;
 use App\Enums\VerificationStatus;
+use App\Models\City;
+use App\Models\Country;
+use App\Models\Governorate;
 use App\Models\Order;
 use App\Models\Store;
 use App\Models\User;
@@ -72,6 +75,10 @@ class ProfileSettingsTest extends TestCase
 
     public function test_authenticated_user_can_update_professional_profile_data(): void
     {
+        $country = Country::factory()->create(['name' => 'المملكة العربية السعودية']);
+        $governorate = Governorate::factory()->for($country)->create(['name' => 'منطقة الرياض']);
+        $city = City::factory()->for($governorate)->create(['name' => 'الرياض']);
+
         $user = User::factory()->create([
             'name' => 'Old Name',
             'phone' => '966500000050',
@@ -85,6 +92,9 @@ class ProfileSettingsTest extends TestCase
             'experience_years' => 12,
             'bio' => 'خبرة طويلة في تنفيذ المشاريع الخاصة.',
             'address' => 'الرياض - حي العليا',
+            'country_id' => $country->id,
+            'governorate_id' => $governorate->id,
+            'city_id' => $city->id,
             'portfolio_url' => 'https://example.com/portfolio',
             'whatsapp' => '966500000051',
             'business_name' => 'ورشة النخبة',
@@ -107,6 +117,9 @@ class ProfileSettingsTest extends TestCase
             'headline' => 'نجار محترف',
             'specialty' => 'تفصيل أبواب خشبية',
             'experience_years' => 12,
+            'country_id' => $country->id,
+            'governorate_id' => $governorate->id,
+            'city_id' => $city->id,
             'business_name' => 'ورشة النخبة',
         ]);
     }

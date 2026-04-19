@@ -4,6 +4,10 @@ export interface PaginationLink {
     active: boolean;
 }
 
+export interface ApiCollectionResponse<T> {
+    data: T[];
+}
+
 export interface PaginatedResponse<T> {
     data: T[];
     current_page: number;

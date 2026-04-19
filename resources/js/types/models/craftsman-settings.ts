@@ -8,6 +8,9 @@ export interface CraftsmanProfileFormValues {
     experience_years: string;
     bio: string;
     address: string;
+    country_id: string;
+    governorate_id: string;
+    city_id: string;
     portfolio_url: string;
     whatsapp: string;
     business_name: string;
@@ -44,6 +47,9 @@ export interface CraftsmanProfileSettingsPageProps extends SharedData {
         experience_years?: number | null;
         bio?: string | null;
         address?: string | null;
+        country_id?: number | null;
+        governorate_id?: number | null;
+        city_id?: number | null;
         portfolio_url?: string | null;
         whatsapp?: string | null;
         business_name?: string | null;

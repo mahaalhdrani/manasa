@@ -30,8 +30,122 @@ export function craftsmanDashboardEarnings(): string {
     return "/craftsman/dashboard/earnings";
 }
 
+export function adminDashboard(): string {
+    return "/admin/dashboard";
+}
+
 export function adminUsersIndex(): string {
     return "/admin/users";
+}
+
+export function adminUsersCreate(): string {
+    return "/admin/users/create";
+}
+
+export function adminUsersShow(userId: number | string): string {
+    return `/admin/users/${userId}`;
+}
+
+export function adminUsersEdit(userId: number | string): string {
+    return `/admin/users/${userId}/edit`;
+}
+
+export function adminCraftsIndex(): string {
+    return "/admin/crafts";
+}
+
+export function adminCraftsCreate(): string {
+    return "/admin/crafts/create";
+}
+
+export function adminCraftsEdit(craftId: number | string): string {
+    return `/admin/crafts/${craftId}/edit`;
+}
+
+export function adminVerificationsIndex(): string {
+    return "/admin/verifications";
+}
+
+export function adminVerificationUpdate(
+    verificationId: number | string,
+): string {
+    return `/admin/verifications/${verificationId}`;
+}
+
+export function adminSubscriptionsIndex(): string {
+    return "/admin/subscriptions";
+}
+
+export function adminCraftsmenIndex(): string {
+    return "/admin/craftsmen";
+}
+
+export function adminCraftsmenShow(craftsmanId: number | string): string {
+    return `/admin/craftsmen/${craftsmanId}`;
+}
+
+export function adminProductsIndex(): string {
+    return "/admin/products";
+}
+
+export function adminProductsShow(productId: number | string): string {
+    return `/admin/products/${productId}`;
+}
+
+export function adminServicesIndex(): string {
+    return "/admin/services";
+}
+
+export function adminServicesShow(serviceId: number | string): string {
+    return `/admin/services/${serviceId}`;
+}
+
+export function adminOrdersIndex(): string {
+    return "/admin/orders";
+}
+
+export function adminOrdersShow(orderId: number | string): string {
+    return `/admin/orders/${orderId}`;
+}
+
+export function adminRolesPermissionsIndex(): string {
+    return "/admin/roles-permissions";
+}
+
+export function adminRolesPermissionsEdit(roleId: number | string): string {
+    return `/admin/roles-permissions/${roleId}/edit`;
+}
+
+export function adminRolesPermissionsUpdate(roleId: number | string): string {
+    return `/admin/roles-permissions/${roleId}`;
+}
+
+export function adminReportsSales(): string {
+    return "/admin/reports/sales";
+}
+
+export function adminReportsCraftsmenActivity(): string {
+    return "/admin/reports/craftsmen-activity";
+}
+
+export function adminReportsSubscriptions(): string {
+    return "/admin/reports/subscriptions";
+}
+
+export function adminSettingsGeneral(): string {
+    return "/admin/settings/general";
+}
+
+export function adminSettingsPayment(): string {
+    return "/admin/settings/payment";
+}
+
+export function adminSettingsNotifications(): string {
+    return "/admin/settings/notifications";
+}
+
+export function adminSettingsAppearance(): string {
+    return "/admin/settings/appearance";
 }
 
 export function craftsmanProductsIndex(): string {
@@ -128,6 +242,26 @@ export function frontCraftsmenIndex(): string {
 
 export function frontCraftsmanShow(storeId: number | string): string {
     return `/craftsmen/${storeId}`;
+}
+
+export function frontProductsIndex(): string {
+    return "/products";
+}
+
+export function frontProductsShow(productId: number | string): string {
+    return `/products/${productId}`;
+}
+
+export function frontLocationCountries(): string {
+    return "/locations/countries";
+}
+
+export function frontLocationGovernorates(): string {
+    return "/locations/governorates";
+}
+
+export function frontLocationCities(): string {
+    return "/locations/cities";
 }
 
 export function frontAbout(): string {

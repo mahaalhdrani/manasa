@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { LocationSelectFields } from "@/components/location-select-fields";
 import {
     Card,
     CardContent,
@@ -50,6 +51,9 @@ interface ProfilePageProps extends SharedData {
         experience_years?: number | null;
         bio?: string | null;
         address?: string | null;
+        country_id?: number | null;
+        governorate_id?: number | null;
+        city_id?: number | null;
         portfolio_url?: string | null;
         whatsapp?: string | null;
         business_name?: string | null;
@@ -102,6 +106,9 @@ interface ProfileFormData {
     experience_years: string;
     bio: string;
     address: string;
+    country_id: string;
+    governorate_id: string;
+    city_id: string;
     portfolio_url: string;
     whatsapp: string;
     business_name: string;
@@ -183,6 +190,19 @@ function ProfileIndexPage() {
                 : "",
         bio: profile.bio ?? "",
         address: profile.address ?? "",
+        country_id:
+            profile.country_id !== null && profile.country_id !== undefined
+                ? String(profile.country_id)
+                : "",
+        governorate_id:
+            profile.governorate_id !== null &&
+            profile.governorate_id !== undefined
+                ? String(profile.governorate_id)
+                : "",
+        city_id:
+            profile.city_id !== null && profile.city_id !== undefined
+                ? String(profile.city_id)
+                : "",
         portfolio_url: profile.portfolio_url ?? "",
         whatsapp: profile.whatsapp ?? "",
         business_name: profile.business_name ?? "",
@@ -738,6 +758,45 @@ function ProfileIndexPage() {
                                                         profileForm.errors
                                                             .portfolio_url
                                                     }
+                                                />
+                                            </label>
+
+                                            <label className="space-y-1.5 md:col-span-2">
+                                                <span className="text-sm font-medium">
+                                                    التصنيف الجغرافي
+                                                </span>
+                                                <LocationSelectFields
+                                                    countryId={
+                                                        profileForm.data
+                                                            .country_id
+                                                    }
+                                                    governorateId={
+                                                        profileForm.data
+                                                            .governorate_id
+                                                    }
+                                                    cityId={
+                                                        profileForm.data.city_id
+                                                    }
+                                                    onFieldChange={(
+                                                        field,
+                                                        value,
+                                                    ) =>
+                                                        profileForm.setData(
+                                                            field,
+                                                            value,
+                                                        )
+                                                    }
+                                                    errors={{
+                                                        country_id:
+                                                            profileForm.errors
+                                                                .country_id,
+                                                        governorate_id:
+                                                            profileForm.errors
+                                                                .governorate_id,
+                                                        city_id:
+                                                            profileForm.errors
+                                                                .city_id,
+                                                    }}
                                                 />
                                             </label>
 

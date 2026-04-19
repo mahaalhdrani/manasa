@@ -4,7 +4,9 @@ use App\Enums\UserRole;
 use App\Http\Controllers\Front\CartController;
 use App\Http\Controllers\Front\CraftsmanController;
 use App\Http\Controllers\Front\LandingController;
+use App\Http\Controllers\Front\LocationController;
 use App\Http\Controllers\Front\OrderController;
+use App\Http\Controllers\Front\ProductController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +30,13 @@ Route::get('/lang/{locale}', function (Request $request, string $locale): Redire
 
 Route::get('/craftsmen', [CraftsmanController::class, 'index'])->name('craftsmen.index');
 Route::get('/craftsmen/{store}', [CraftsmanController::class, 'show'])->name('craftsmen.show');
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
+Route::prefix('locations')->name('locations.')->group(function (): void {
+    Route::get('/countries', [LocationController::class, 'countries'])->name('countries');
+    Route::get('/governorates', [LocationController::class, 'governorates'])->name('governorates');
+    Route::get('/cities', [LocationController::class, 'cities'])->name('cities');
+});
 Route::get('/about', fn (): Response => Inertia::render('front/pages/about'))->name('about');
 Route::get('/faq', fn (): Response => Inertia::render('front/pages/faq'))->name('faq');
 Route::get('/privacy', fn (): Response => Inertia::render('front/pages/privacy'))->name('privacy');
@@ -49,7 +58,7 @@ Route::middleware('auth')->get('/dashboard', function (Request $request): Respon
     $authenticatedUser = $request->user();
 
     if ($authenticatedUser?->hasRole(UserRole::Admin) === true) {
-        return redirect()->route('admin.users.index');
+        return redirect()->route('admin.dashboard');
     }
 
     if ($authenticatedUser?->hasRole(UserRole::Craftsman) === true) {

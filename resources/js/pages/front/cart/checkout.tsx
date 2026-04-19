@@ -1,4 +1,5 @@
 import { PublicPageShell } from "@/components/front/public-page-shell";
+import { LocationSelectFields } from "@/components/location-select-fields";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -37,6 +38,9 @@ function formatCurrency(value: number): string {
 }
 
 interface CheckoutValues {
+    country_id: string;
+    governorate_id: string;
+    city_id: string;
     location: string;
     payment_method: "cash_on_delivery" | "bank_transfer";
     scheduled_date: string;
@@ -47,6 +51,21 @@ function CheckoutPage() {
         usePage<CheckoutPageProps>().props;
 
     const form = useForm<CheckoutValues>({
+        country_id:
+            checkout_defaults.country_id !== null &&
+            checkout_defaults.country_id !== undefined
+                ? String(checkout_defaults.country_id)
+                : "",
+        governorate_id:
+            checkout_defaults.governorate_id !== null &&
+            checkout_defaults.governorate_id !== undefined
+                ? String(checkout_defaults.governorate_id)
+                : "",
+        city_id:
+            checkout_defaults.city_id !== null &&
+            checkout_defaults.city_id !== undefined
+                ? String(checkout_defaults.city_id)
+                : "",
         location: checkout_defaults.location,
         payment_method: checkout_defaults.payment_method,
         scheduled_date: checkout_defaults.scheduled_date ?? "",
@@ -103,6 +122,30 @@ function CheckoutPage() {
                         </CardHeader>
                         <CardContent>
                             <form onSubmit={submit} className="grid gap-5">
+                                <label className="space-y-2">
+                                    <span className="inline-flex items-center gap-2 text-sm font-medium">
+                                        <MapPin className="size-4 text-primary" />
+                                        المدينة والتصنيف الجغرافي
+                                    </span>
+                                    <LocationSelectFields
+                                        countryId={form.data.country_id}
+                                        governorateId={
+                                            form.data.governorate_id
+                                        }
+                                        cityId={form.data.city_id}
+                                        onFieldChange={(field, value) =>
+                                            form.setData(field, value)
+                                        }
+                                        errors={{
+                                            country_id:
+                                                form.errors.country_id,
+                                            governorate_id:
+                                                form.errors.governorate_id,
+                                            city_id: form.errors.city_id,
+                                        }}
+                                    />
+                                </label>
+
                                 <label className="space-y-2">
                                     <span className="inline-flex items-center gap-2 text-sm font-medium">
                                         <MapPin className="size-4 text-primary" />

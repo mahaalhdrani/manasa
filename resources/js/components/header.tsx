@@ -47,12 +47,14 @@ export function Header() {
             ? [
                   { name: "Home", href: route("home") },
                   { name: "Craftsmen", href: route("craftsmen.index") },
+                  { name: "Products", href: route("products.index") },
                   { name: "About", href: route("about") },
                   { name: "FAQ", href: route("faq") },
               ]
             : [
                   { name: "الرئيسية", href: route("home") },
                   { name: "الحرفيون", href: route("craftsmen.index") },
+                  { name: "المنتجات", href: route("products.index") },
                   {
                       name: "عن حرفة",
                       href: route("about"),

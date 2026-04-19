@@ -6,6 +6,7 @@ import {
     frontCraftsmenIndex,
     frontFaq,
     frontPrivacy,
+    frontProductsIndex,
     frontTerms,
     home,
     login,
@@ -85,6 +86,11 @@ export function Footer() {
                               name: "Craftsmen",
                               href: frontCraftsmenIndex(),
                           },
+                          {
+                              id: "products",
+                              name: "Products",
+                              href: frontProductsIndex(),
+                          },
                           { id: "about", name: "About", href: frontAbout() },
                           { id: "faq", name: "FAQ", href: frontFaq() },
                           { id: "cart", name: "Cart", href: frontCart() },
@@ -150,6 +156,11 @@ export function Footer() {
                               id: "craftsmen",
                               name: "الحرفيون",
                               href: frontCraftsmenIndex(),
+                          },
+                          {
+                              id: "products",
+                              name: "المنتجات",
+                              href: frontProductsIndex(),
                           },
                           {
                               id: "about",

@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { LocationSelectFields } from "@/components/location-select-fields";
 import {
     Card,
     CardContent,
@@ -40,6 +41,19 @@ function CraftsmanSettingsProfilePage() {
                 : "",
         bio: profile.bio ?? "",
         address: profile.address ?? "",
+        country_id:
+            profile.country_id !== null && profile.country_id !== undefined
+                ? String(profile.country_id)
+                : "",
+        governorate_id:
+            profile.governorate_id !== null &&
+            profile.governorate_id !== undefined
+                ? String(profile.governorate_id)
+                : "",
+        city_id:
+            profile.city_id !== null && profile.city_id !== undefined
+                ? String(profile.city_id)
+                : "",
         portfolio_url: profile.portfolio_url ?? "",
         whatsapp: profile.whatsapp ?? "",
         business_name: profile.business_name ?? "",
@@ -279,6 +293,29 @@ function CraftsmanSettingsProfilePage() {
                                             {form.errors.portfolio_url}
                                         </span>
                                     ) : null}
+                                </label>
+
+                                <label className="space-y-2 md:col-span-2">
+                                    <span className="text-sm font-medium">
+                                        التصنيف الجغرافي
+                                    </span>
+                                    <LocationSelectFields
+                                        countryId={form.data.country_id}
+                                        governorateId={
+                                            form.data.governorate_id
+                                        }
+                                        cityId={form.data.city_id}
+                                        onFieldChange={(field, value) =>
+                                            form.setData(field, value)
+                                        }
+                                        errors={{
+                                            country_id:
+                                                form.errors.country_id,
+                                            governorate_id:
+                                                form.errors.governorate_id,
+                                            city_id: form.errors.city_id,
+                                        }}
+                                    />
                                 </label>
 
                                 <label className="space-y-2 md:col-span-2">

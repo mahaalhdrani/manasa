@@ -11,6 +11,7 @@ export interface HomeFeaturedStore {
     average_rating: number;
     reviews_count: number;
     total_items: number;
+     specialties?: string[];
 }
 
 export interface HomeFeaturedProduct {

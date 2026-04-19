@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Enums\OrderItemType;
 use App\Enums\OrderStatus;
 use App\Enums\UserRole;
+use App\Models\City;
 use App\Models\Order;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -50,9 +51,14 @@ class OrderSeeder extends Seeder
             ]);
         }
 
+        $riyadhCity = City::query()->where('name', 'الرياض')->first();
+
         $customerUser->profile()->updateOrCreate([], [
             'name' => 'عميل تجريبي',
             'address' => 'حي الورود، الرياض',
+            'country_id' => $riyadhCity?->governorate?->country_id,
+            'governorate_id' => $riyadhCity?->governorate_id,
+            'city_id' => $riyadhCity?->id,
         ]);
         $customerUser->assignRole(UserRole::Customer);
 
@@ -136,7 +142,7 @@ class OrderSeeder extends Seeder
                     'total_amount' => $subtotal + $shippingCost,
                     'scheduled_date' => $payload['scheduled_date'],
                     'payment_method' => $payload['payment_method'],
-                    'city_id' => null,
+                    'city_id' => $riyadhCity?->id,
                 ],
             );
 
